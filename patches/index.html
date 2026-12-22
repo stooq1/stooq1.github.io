@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patches - stooq1</title>
-<meta name="description" content="Pull requests and issues from stooq1 in ccxt, cryptofeed, nautilus_trader, vectorbt, zipline-reloaded and hummingbot, with their status.">
+<meta name="description" content="Pull requests and issues from stooq1 in ccxt, cryptofeed, nautilus_trader, vectorbt, zipline-reloaded, hummingbot, pybroker, skfolio, FinancePy, QuantLib and others, with their status.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -18,10 +18,10 @@
 </nav>
 
 <h1>Patches to trading libraries</h1>
-<p>Bugs I found while checking what a library returns against the exchange's data and API docs. Each went to the project as a pull request or an issue, together with a script that shows it. Since 24 October 2026: 35 pull requests and 4 issues in six projects. 28 are merged, 1 more went in as part of a maintainer's commit, 1 was solved by the project with its own change, and the rest are open.</p>
+<p>Bugs I found while checking what a library returns against the exchange's data and API docs. Each went to the project as a pull request or an issue, together with a script that shows it. Since 24 October 2026: 47 pull requests and 8 issues in thirteen projects. 33 of the pull requests are merged, 1 more went in as part of a maintainer's commit, 1 was solved by the project with its own change, and the rest are open.</p>
 
 <h3>ccxt</h3>
-<p class="sub">20 pull requests, 18 merged (15 of them through ccxt's batch pull requests, as co-author)</p>
+<p class="sub">21 pull requests, 19 merged (16 of them through ccxt's batch pull requests, as co-author)</p>
 <ul class="log">
   <li><span class="st merged">merged</span>OKX <code>fetchFundingHistory</code> asked for the latest 100 bills of every swap in the currency and filtered locally, so one symbol could get 16 of its 42 payments. <a href="https://github.com/ccxt/ccxt/pull/30993">#30993</a></li>
   <li><span class="st merged">merged</span>Bitstamp funding-rate history always came back empty: timestamps and symbol were not parsed. <a href="https://github.com/ccxt/ccxt/pull/31025">#31025</a></li>
@@ -34,6 +34,7 @@
   <li><span class="st merged">merged</span>Coinbase public trades carried the maker side, while unified trades use the taker side. <a href="https://github.com/ccxt/ccxt/pull/31032">#31032</a></li>
   <li><span class="st merged">merged</span>The same funding-rate pagination fix on Binance (44-46% of the rows missing for 4h symbols) <a href="https://github.com/ccxt/ccxt/pull/30983">#30983</a> and Gate <a href="https://github.com/ccxt/ccxt/pull/31006">#31006</a></li>
   <li><span class="st merged">merged</span>OKX <code>fetchOHLCV</code> with pagination skipped mark and index candles: 400 of 720 hourly candles over 30 days. <a href="https://github.com/ccxt/ccxt/pull/30996">#30996</a></li>
+  <li><span class="st merged">merged</span>Binance <code>fetchPositions</code> left out the maintenance amount of the leverage bracket, so margin and margin ratio were too high for larger positions: 2600 USDT instead of 1300 in the example from Binance's FAQ. <a href="https://github.com/ccxt/ccxt/pull/31439">#31439</a></li>
   <li><span class="st">open</span>OKX <code>fetchTrades</code> with pagination returned the same trades again: 109 distinct trades in 1000 rows. <a href="https://github.com/ccxt/ccxt/pull/31115">#31115</a></li>
   <li><span class="st">open</span>Bitget <code>fetchOHLCV</code> with pagination and <code>until</code> returned only the last 200 candles before <code>until</code>: 200 of 1680 hourly candles over 70 days. <a href="https://github.com/ccxt/ccxt/pull/31269">#31269</a></li>
 </ul>
@@ -50,15 +51,17 @@
 </ul>
 
 <h3>nautilus_trader</h3>
-<p class="sub">2 issues, 2 pull requests, 1 merged, 1 taken into a maintainer's commit</p>
+<p class="sub">3 issues, 2 pull requests, 1 merged, 1 taken into a maintainer's commit</p>
 <ul class="log">
   <li><span class="st merged">merged</span>In a backtest on bar or trade data, liquidation never triggered. Issue <a href="https://github.com/nautechsystems/nautilus_trader/issues/5453">#5453</a>, fix <a href="https://github.com/nautechsystems/nautilus_trader/pull/5538">#5538</a></li>
   <li><span class="st fixed">landed</span>Inverse instruments: the same fills gave different realized PnL under NETTING and HEDGING. The maintainer took my fix into his own commit on develop (<a href="https://github.com/nautechsystems/nautilus_trader/commit/33afa222ceeed275ca75e786407801de507c8649">33afa22</a>). Issue <a href="https://github.com/nautechsystems/nautilus_trader/issues/5444">#5444</a>, fix <a href="https://github.com/nautechsystems/nautilus_trader/pull/5670">#5670</a></li>
+  <li><span class="st">open</span>In a bar backtest, triggered limit-if-touched and stop-limit orders fill at the high or low of the bar. Issue <a href="https://github.com/nautechsystems/nautilus_trader/issues/5963">#5963</a></li>
 </ul>
 
 <h3>vectorbt</h3>
-<p class="sub">2 pull requests, both merged</p>
+<p class="sub">1 issue, 3 pull requests, all merged</p>
 <ul class="log">
+  <li><span class="st merged">merged</span><code>OHLCSTX</code> reported the stop level as the exit price when the bar opened past the stop: 90 where the bar opened at 80. Issue <a href="https://github.com/polakowo/vectorbt/issues/953">#953</a>, fix <a href="https://github.com/polakowo/vectorbt/pull/954">#954</a></li>
   <li><span class="st merged">merged</span>Gross exposure of a fully short portfolio stayed at 1.0 at any price. <a href="https://github.com/polakowo/vectorbt/pull/903">#903</a></li>
   <li><span class="st merged">merged</span>Rounding an order down to <code>size_granularity</code> could drop a whole lot. <a href="https://github.com/polakowo/vectorbt/pull/894">#894</a></li>
 </ul>
@@ -71,14 +74,60 @@
 </ul>
 
 <h3>hummingbot</h3>
-<p class="sub">3 pull requests</p>
+<p class="sub">4 pull requests</p>
 <ul class="log">
   <li><span class="st">open</span>Bybit spot candles: history older than the latest 1000 candles could not be fetched. <a href="https://github.com/hummingbot/hummingbot/pull/8512">#8512</a></li>
   <li><span class="st">open</span>MEXC perpetual candles: the window went out in milliseconds where the endpoint expects seconds, so only the latest 2000 candles came back. <a href="https://github.com/hummingbot/hummingbot/pull/8513">#8513</a></li>
   <li><span class="st">open</span>Gate.io spot candles: a window of 1000 intervals asked for 1001 points and got HTTP 400. <a href="https://github.com/hummingbot/hummingbot/pull/8514">#8514</a></li>
+  <li><span class="st">open</span>Bybit perpetual candles: the same parameter names, moved to the documented ones. <a href="https://github.com/hummingbot/hummingbot/pull/8675">#8675</a></li>
 </ul>
 
-<footer>Status from GitHub, 2 December 2026 · <a href="/contact/">mail@stooq1.com</a></footer>
+<h3>pybroker</h3>
+<p class="sub">1 issue, 1 pull request, merged</p>
+<ul class="log">
+  <li><span class="st merged">merged</span>A stop that a bar opens past was filled at the stop level or at the far side of the bar. It now fills at the open. Issue <a href="https://github.com/edtechre/pybroker/issues/394">#394</a>, fix <a href="https://github.com/edtechre/pybroker/pull/395">#395</a></li>
+</ul>
+
+<h3>skfolio</h3>
+<p class="sub">1 pull request, merged</p>
+<ul class="log">
+  <li><span class="st merged">merged</span>In <code>EntropyPooling</code>, the prior VaR and CVaR inside a view were always taken at 95%, whatever level the view used. <a href="https://github.com/skfolio/skfolio/pull/589">#589</a></li>
+</ul>
+
+<h3>FinancePy</h3>
+<p class="sub">1 pull request, merged</p>
+<ul class="log">
+  <li><span class="st merged">merged</span>Bonds with <code>CouponType.ACCRUED</code> were priced as if every coupon were a full one: 106.28 instead of 104.82 for a bond with a short first coupon. <a href="https://github.com/FinancePy-Org/FinancePy/pull/557">#557</a></li>
+</ul>
+
+<h3>QuantLib</h3>
+<p class="sub">1 pull request</p>
+<ul class="log">
+  <li><span class="st">open</span><code>Actual365Fixed(Canadian)</code> pays less than a full coupon over regular half-years shorter than 182 days. <a href="https://github.com/lballabio/QuantLib/pull/3229">#3229</a></li>
+</ul>
+
+<h3>investing-algorithm-framework</h3>
+<p class="sub">1 issue, 2 pull requests</p>
+<ul class="log">
+  <li><span class="st">open</span>Event backtests ran at zero cost, whatever fee and slippage were set. <a href="https://github.com/coding-kitties/investing-algorithm-framework/pull/668">#668</a></li>
+  <li><span class="st">open</span>Market orders were filled at the open of the candle that gave the signal. <a href="https://github.com/coding-kitties/investing-algorithm-framework/pull/669">#669</a></li>
+  <li><span class="st">open</span>Higher timeframe data includes candles that have not closed yet. Issue <a href="https://github.com/coding-kitties/investing-algorithm-framework/issues/666">#666</a></li>
+</ul>
+
+<h3>vnpy</h3>
+<p class="sub">2 pull requests</p>
+<ul class="log">
+  <li><span class="st">open</span>Alpha158 shares of up and down days came out as 0 on nearly every day. <a href="https://github.com/vnpy/vnpy/pull/3861">#3861</a></li>
+  <li><span class="st">open</span>Bars downloaded again after a split kept the old prices. <a href="https://github.com/vnpy/vnpy/pull/3863">#3863</a></li>
+</ul>
+
+<h3>optopsy</h3>
+<p class="sub">1 pull request</p>
+<ul class="log">
+  <li><span class="st">open</span>Covered strategies mixed split-adjusted stock closes with option strikes as traded. <a href="https://github.com/goldspanlabs/optopsy/pull/327">#327</a></li>
+</ul>
+
+<footer>Status from GitHub, 22 December 2026 · <a href="/contact/">mail@stooq1.com</a></footer>
 </div>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bb394191bb7a4469993af38532fe375f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
