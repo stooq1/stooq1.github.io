@@ -18,10 +18,10 @@
 </nav>
 
 <h1>Patches to trading libraries</h1>
-<p>Bugs I found while checking what a library returns against the exchange's data and API docs. Each went to the project as a pull request or an issue, together with a script that shows it. Since 24 October 2026: 47 pull requests and 8 issues in thirteen projects. 33 of the pull requests are merged, 1 more went in as part of a maintainer's commit, 1 was solved by the project with its own change, and the rest are open.</p>
+<p>Bugs I found while checking what a library returns against the exchange's data and API docs. Each went to the project as a pull request or an issue, together with a script that shows it. Since 24 October 2026: 52 pull requests and 8 issues in thirteen projects. 33 of the pull requests are merged, 1 more went in as part of a maintainer's commit, 1 was solved by the project with its own change, and the rest are open.</p>
 
 <h3>ccxt</h3>
-<p class="sub">21 pull requests, 19 merged (16 of them through ccxt's batch pull requests, as co-author)</p>
+<p class="sub">26 pull requests, 19 merged (16 of them through ccxt's batch pull requests, as co-author)</p>
 <ul class="log">
   <li><span class="st merged">merged</span>OKX <code>fetchFundingHistory</code> asked for the latest 100 bills of every swap in the currency and filtered locally, so one symbol could get 16 of its 42 payments. <a href="https://github.com/ccxt/ccxt/pull/30993">#30993</a></li>
   <li><span class="st merged">merged</span>Bitstamp funding-rate history always came back empty: timestamps and symbol were not parsed. <a href="https://github.com/ccxt/ccxt/pull/31025">#31025</a></li>
@@ -37,6 +37,11 @@
   <li><span class="st merged">merged</span>Binance <code>fetchPositions</code> left out the maintenance amount of the leverage bracket, so margin and margin ratio were too high for larger positions: 2600 USDT instead of 1300 in the example from Binance's FAQ. <a href="https://github.com/ccxt/ccxt/pull/31439">#31439</a></li>
   <li><span class="st">open</span>OKX <code>fetchTrades</code> with pagination returned the same trades again: 109 distinct trades in 1000 rows. <a href="https://github.com/ccxt/ccxt/pull/31115">#31115</a></li>
   <li><span class="st">open</span>Bitget <code>fetchOHLCV</code> with pagination and <code>until</code> returned only the last 200 candles before <code>until</code>: 200 of 1680 hourly candles over 70 days. <a href="https://github.com/ccxt/ccxt/pull/31269">#31269</a></li>
+  <li><span class="st">open</span>Bybit <code>fetchOHLCV</code> with pagination and <code>until</code> returned only the last 1000 candles before <code>until</code>: 1000 of 2160 hourly candles over 90 days. <a href="https://github.com/ccxt/ccxt/pull/31686">#31686</a></li>
+  <li><span class="st">open</span>Deribit <code>fetchOHLCV</code>, the same case: 5001 of 8640 one-minute candles over 6 days. <a href="https://github.com/ccxt/ccxt/pull/31687">#31687</a></li>
+  <li><span class="st">open</span>BloFin <code>fetchOHLCV</code>, the same case: 100 of 720 hourly candles over 30 days. <a href="https://github.com/ccxt/ccxt/pull/31704">#31704</a></li>
+  <li><span class="st">open</span>Bitfinex <code>1w</code> candles hold one day only: the timeframe was sent as <code>7D</code>, and 386 of 390 completed candles were the daily candle of the seventh day. <a href="https://github.com/ccxt/ccxt/pull/31705">#31705</a></li>
+  <li><span class="st">open</span>MEXC swap <code>fetchOHLCV</code> with pagination and <code>until</code>: 2000 of 8640 five-minute candles over 30 days. <a href="https://github.com/ccxt/ccxt/pull/31722">#31722</a></li>
 </ul>
 
 <h3>cryptofeed</h3>
@@ -127,7 +132,7 @@
   <li><span class="st">open</span>Covered strategies mixed split-adjusted stock closes with option strikes as traded. <a href="https://github.com/goldspanlabs/optopsy/pull/327">#327</a></li>
 </ul>
 
-<footer>Status from GitHub, 22 December 2026 · <a href="/contact/">mail@stooq1.com</a></footer>
+<footer>Status from GitHub, 26 December 2026 · <a href="/contact/">mail@stooq1.com</a></footer>
 </div>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bb394191bb7a4469993af38532fe375f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
