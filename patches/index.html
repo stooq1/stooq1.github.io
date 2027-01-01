@@ -18,11 +18,14 @@
 </nav>
 
 <h1>Patches to trading libraries</h1>
-<p>Bugs I found while checking what a library returns against the exchange's data and API docs. Each went to the project as a pull request or an issue, together with a script that shows it. Since 24 October 2026: 60 pull requests and 8 issues in fourteen projects. 37 of the pull requests are merged, 1 more went in as part of a maintainer's commit, 1 was solved by the project with its own change, and the rest are open.</p>
+<p>Bugs I found while checking what a library returns against the exchange's data and API docs. Each went to the project as a pull request or an issue, together with a script that shows it. Since 24 October 2026: 68 pull requests and 8 issues in fifteen projects. 40 of the pull requests are merged, 1 more went in as part of a maintainer's commit, 1 was solved by the project with its own change, and the rest are open.</p>
 
 <h3>ccxt</h3>
-<p class="sub">31 pull requests, 20 merged (16 of them through ccxt's batch pull requests, as co-author)</p>
+<p class="sub">34 pull requests, 21 merged (16 of them through ccxt's batch pull requests, as co-author)</p>
 <ul class="log">
+  <li><span class="st">open</span>The contract size of 812 of WEEX's 1001 contracts was the quantity step (0.0001 for BTC), but the exchange counts amounts in coins, so a position's margin ratio could read 0.9991 instead of 0.1001. <a href="https://github.com/ccxt/ccxt/pull/31802">#31802</a></li>
+  <li><span class="st">open</span>Derive <code>watchOrderBook</code> asked for a book grouped by ten price steps, so the best bid and ask were not the ones of the exchange: 15 of 617 books agreed with the ticker stream, with the patch 505 of 505. <a href="https://github.com/ccxt/ccxt/pull/31794">#31794</a></li>
+  <li><span class="st merged">merged</span>On Crypto.com, <code>fetchFundingRate</code> returned the estimate for the next interval instead of the rate charged at the end of the hour. On 29 December at 07:00 UTC the two were equal for 2 of 408 swaps. <a href="https://github.com/ccxt/ccxt/pull/31775">#31775</a></li>
   <li><span class="st merged">merged</span>OKX <code>fetchFundingHistory</code> asked for the latest 100 bills of every swap in the currency and filtered locally, so one symbol could get 16 of its 42 payments. <a href="https://github.com/ccxt/ccxt/pull/30993">#30993</a></li>
   <li><span class="st merged">merged</span>Bitstamp funding-rate history always came back empty: timestamps and symbol were not parsed. <a href="https://github.com/ccxt/ccxt/pull/31025">#31025</a></li>
   <li><span class="st merged">merged</span>Bybit <code>watchLiquidations</code> reported the side of the position. It now reports the side of the liquidation order, as on Binance and OKX. <a href="https://github.com/ccxt/ccxt/pull/31042">#31042</a></li>
@@ -84,17 +87,20 @@
 </ul>
 
 <h3>hummingbot</h3>
-<p class="sub">4 pull requests</p>
+<p class="sub">6 pull requests</p>
 <ul class="log">
   <li><span class="st">open</span>Bybit spot candles: history older than the latest 1000 candles could not be fetched. <a href="https://github.com/hummingbot/hummingbot/pull/8512">#8512</a></li>
   <li><span class="st">open</span>MEXC perpetual candles: the window went out in milliseconds where the endpoint expects seconds, so only the latest 2000 candles came back. <a href="https://github.com/hummingbot/hummingbot/pull/8513">#8513</a></li>
   <li><span class="st">open</span>Gate.io spot candles: a window of 1000 intervals asked for 1001 points and got HTTP 400. <a href="https://github.com/hummingbot/hummingbot/pull/8514">#8514</a></li>
   <li><span class="st">open</span>Bybit perpetual candles: the same parameter names, moved to the documented ones. <a href="https://github.com/hummingbot/hummingbot/pull/8675">#8675</a></li>
+  <li><span class="st">open</span>Candle feeds of a market younger than <code>max_records</code> never became ready and kept asking for the same candles without a pause. <a href="https://github.com/hummingbot/hummingbot/pull/8694">#8694</a></li>
+  <li><span class="st">open</span>Bybit perpetual order book: levels deleted on the exchange stayed in the bot's book, on some pairs as the best price. <a href="https://github.com/hummingbot/hummingbot/pull/8701">#8701</a></li>
 </ul>
 
 <h3>pybroker</h3>
-<p class="sub">1 issue, 1 pull request, merged</p>
+<p class="sub">1 issue, 2 pull requests, 1 merged</p>
 <ul class="log">
+  <li><span class="st">open</span>A stop could be missed when the low or high of a bar was exactly the stop price: 0.10 below 16.15 was computed as 16.049999999999997, and a low of 16.05 did not reach it. <a href="https://github.com/edtechre/pybroker/pull/426">#426</a></li>
   <li><span class="st merged">merged</span>A stop that a bar opens past was filled at the stop level or at the far side of the bar. It now fills at the open. Issue <a href="https://github.com/edtechre/pybroker/issues/394">#394</a>, fix <a href="https://github.com/edtechre/pybroker/pull/395">#395</a></li>
 </ul>
 
@@ -132,10 +138,10 @@
 </ul>
 
 <h3>optopsy</h3>
-<p class="sub">2 pull requests, 1 merged</p>
+<p class="sub">2 pull requests, both merged</p>
 <ul class="log">
   <li><span class="st merged">merged</span>Covered strategies mixed split-adjusted stock closes with option strikes as traded. <a href="https://github.com/goldspanlabs/optopsy/pull/327">#327</a></li>
-  <li><span class="st">open</span>After a split the cached yfinance history mixed two price scales: NVDA showed a -91% day on 4 June 2024. <a href="https://github.com/goldspanlabs/optopsy/pull/329">#329</a></li>
+  <li><span class="st merged">merged</span>After a split the cached yfinance history mixed two price scales: NVDA showed a -91% day on 4 June 2024. <a href="https://github.com/goldspanlabs/optopsy/pull/329">#329</a></li>
 </ul>
 
 <h3>XChange</h3>
@@ -145,7 +151,14 @@
   <li><span class="st">open</span>Since 6.1.0 <code>KucoinExchange</code> could not be created with the default settings: KuCoin lists one coin under two codes, XNO and NANO. <a href="https://github.com/knowm/XChange/pull/5473">#5473</a></li>
 </ul>
 
-<footer>Status from GitHub, 29 December 2026 · <a href="/contact/">mail@stooq1.com</a></footer>
+<h3>gocryptotrader</h3>
+<p class="sub">2 pull requests, 1 merged</p>
+<ul class="log">
+  <li><span class="st">open</span>Candles without trades at the start of a page came back as zeros for Gate's delivery contracts: 7820 of about 410,000 in all 30 contracts, none with the patch. <a href="https://github.com/thrasher-corp/gocryptotrader/pull/2653">#2653</a></li>
+  <li><span class="st merged">merged</span>On Gate, <code>GetHistoricCandlesExtended</code> failed for spot windows over 1000 candles, and for futures the candle at each page boundary came back flat with zero volume. <a href="https://github.com/thrasher-corp/gocryptotrader/pull/2648">#2648</a></li>
+</ul>
+
+<footer>Status from GitHub, 1 January 2027 · <a href="/contact/">mail@stooq1.com</a></footer>
 </div>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bb394191bb7a4469993af38532fe375f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
